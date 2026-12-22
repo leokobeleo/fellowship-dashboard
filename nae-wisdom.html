@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なえくんの今日の言葉</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#426344;font-family:system-ui,"Hiragino Sans",sans-serif}
+main{max-width:1100px;margin:auto;display:grid;grid-template-columns:24% 1fr;align-items:center;border-bottom:1px solid #95ad925e;padding:3% 2% 3% 0;gap:2%}
+svg{width:94%;margin:auto}
+time{font:500 clamp(10px,1.7vw,19px) system-ui;letter-spacing:.06em;color:#65776b}
+h1{font-size:clamp(12px,2.15vw,24px);margin:.25em 0 .55em;font-weight:500;letter-spacing:.08em}
+p{margin:0;font-size:clamp(17px,3.65vw,40px);font-weight:700;line-height:1.35;text-wrap:balance;color:#577f50}
+i{display:block;margin-top:.42em;font:italic clamp(14px,2.55vw,28px)/1.17 Georgia,serif;text-wrap:balance}
+@media(prefers-color-scheme:dark){body,time{color:#c5d5c2}p{color:#acd49e}}
+</style>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="101" rx="31" ry="5" fill="#D5E4CE"/><path d="M60 68 Q60 39 58 23" stroke="#59844C" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M59 42 Q19 43 21 10 Q56 9 59 42" fill="#87B777"/><path d="M59 32 Q64 0 99 6 Q99 37 59 32" fill="#659C58"/><ellipse cx="60" cy="76" rx="30" ry="25" fill="#A8CB90"/><ellipse cx="49" cy="73" rx="3" ry="4" fill="#354C30"/><ellipse cx="71" cy="73" rx="3" ry="4" fill="#354C30"/><path d="M54 81 Q60 88 66 81" stroke="#354C30" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="41" cy="80" rx="5" ry="3" fill="#E6B6A1"/><ellipse cx="79" cy="80" rx="5" ry="3" fill="#E6B6A1"/><path d="M34 77 Q20 70 18 60 M86 77 Q100 70 102 60" stroke="#87B777" stroke-width="6" fill="none" stroke-linecap="round"/><path id="scarf" d="M35 91 Q60 103 85 91 M79 96 L88 110" stroke="#B97065" stroke-width="7" fill="none" stroke-linecap="round"/><path id="snow" d="M12 16 V28 M6 22 H18 M108 40 V52 M102 46 H114" stroke="#B9D5DF" stroke-width="1.8" fill="none"/><g id="season" fill="#efabb0"><circle cx="12" cy="22" r="5"/><circle cx="108" cy="46" r="4"/></g></svg>
+<section><time lang="en"></time><h1>なえくんの今日の言葉</h1><p></p><i lang="en"></i></section>
+</main>
+<script>
+"use strict";
+const starts = `今日は、|Today,
+焦ったら、|When you feel rushed,
+次の一問では、|On the next question,
+迷ったら、|When in doubt,
+難しいときほど、|Especially when it’s hard,
+自信がない日は、|On uncertain days,
+復習するときは、|When you review,
+手が止まったら、|When you get stuck,
+今日の練習では、|In today’s practice,
+答えに詰まったら、|If words fail you,
+気持ちを切り替えて、|With a fresh start,
+自分のペースで、|At your own pace,
+もう一度、|Once more,
+ノートを開いたら、|When you open your notes,
+まずは、|To begin,
+小さな挑戦として、|As a little challenge,
+記憶に残すために、|To make it stick,
+練習の最後に、|At the end of practice,
+明日の自分のために、|For your future self,`.split("\n");
+const ends = `要点を一つ選ぼう。|pick one key point.
+自分の言葉で話そう。|say it in your own words.
+一文にまとめよう。|sum it up in one sentence.
+理由を考えよう。|ask yourself why.
+図にしてみよう。|try sketching it.
+声に出してみよう。|try saying it aloud.
+例を一つ挙げよう。|give one example.
+大事な順に並べよう。|put the main points in order.
+短い見出しをつけよう。|give it a short title.
+誰かに教えるつもりで話そう。|explain it as if teaching a friend.
+最初の一行を書こう。|write the first line.
+問いに変えてみよう。|turn it into a question.
+似たものと比べよう。|compare it with a similar idea.
+手がかりを一つ探そう。|look for one clue.
+順を追って説明しよう。|explain it step by step.
+キーワードを三つ選ぼう。|choose three key words.
+基本に戻ろう。|go back to basics.
+何も見ずに思い出そう。|try recalling it unaided.
+身近なものに例えよう。|try a familiar analogy.
+要点をメモしよう。|jot down the main idea.`.split("\n");
+function message(day){
+  if(day===0)return ["七転び八起き","Rise again."];
+  const a=starts[day%19].split("|"), b=ends[day%20].split("|");
+  return [a[0]+b[0],a[1]+" "+b[1]];
+}
+const $=s=>document.querySelector(s);
+let timer;
+function refresh(){
+  clearTimeout(timer);
+  const now=Date.now(), hk=new Date(now+8*3600000);
+  const midnight=Date.UTC(hk.getUTCFullYear(),hk.getUTCMonth(),hk.getUTCDate());
+  const n=(midnight-Date.UTC(2026,11,22))/86400000;
+  const [ja,en]=message((n%365+365)%365);
+  $("time").dateTime=hk.toISOString().slice(0,10);
+  $("time").textContent=hk.toLocaleDateString("en-GB",{timeZone:"UTC",dateStyle:"long"});
+  $("p").textContent=ja;
+  $("i").textContent=en;
+  const season=Math.floor((hk.getUTCMonth()+1)%12/3);
+  $("#scarf").style.display=$("#snow").style.display=season?"none":"";
+  $("#season").style.display=season?"":"none";
+  $("#season").style.fill=["none","#eba5b1","#efc347","#cd753c"][season];
+  timer=setTimeout(refresh,Math.min(60000,midnight+86400000-hk.getTime()+50));
+}
+for(const event of ["pageshow","focus","visibilitychange"])addEventListener(event,refresh,true);
+refresh();
+</script></html>
